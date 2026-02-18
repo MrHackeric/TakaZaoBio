@@ -1,333 +1,369 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  Grid,
   Box,
   Typography,
-  useMediaQuery,
-  useTheme,
   Stack,
+  Container,
+  Chip,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { motion } from "framer-motion";
-import { ORANGE, NAVY } from "../../theme";
+import RecycleIcon from "@mui/icons-material/Recycling";
+import NatureIcon from "@mui/icons-material/Nature";
+import VerifiedIcon from "@mui/icons-material/Verified";
+import BlurOnIcon from "@mui/icons-material/BlurOn";
 
-export default function Gallery() {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+/* =======================
+   COLOR SYSTEM (REFINED)
+======================= */
+const COLORS = {
+  recycle: "#2E7D32",
+  gold: "#FFB74D",
+  earth: "#6D4C41",
+  soil: "#1B1B1B",
+  surface: "#242424",
+  white: "#FAFAFA",
+  muted: "rgba(255,255,255,0.75)",
+  plastic: "#4FC3F7",
+};
 
-  // Video refs
-  const filmRef = useRef(null);
-  const lightingRef = useRef(null);
+const rgba = (hex, a = 1) => {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r},${g},${b},${a})`;
+};
 
-  // Autoplay handling with fallback
-  useEffect(() => {
-    const videos = [filmRef.current, lightingRef.current].filter(Boolean);
+/* =======================
+   PRODUCT DATA
+======================= */
+const PRODUCTS = [
+  // {
+  //   id: "bioplastic-film",
+  //   title: "Bioplastic Film",
+  //   desc: "Crop-protective film engineered to shield harvests while restoring soil health—no toxins, no long-term residue.",
+  //   image: "/images/Image1.jpeg",
+  //   icon: <RecycleIcon />,
+  //   color: COLORS.plastic,
+  //   features: [
+  //     "Agricultural-Grade Strength",
+  //     "UV & Weather Resistant",
+  //     "100% Recycled Plastic",
+  //   ],
+  // },
+  // {
+  //   id: "bioplastic-cup",
+  //   title: "Bioplastic Cup",
+  //   desc: "Lightweight yet durable cups crafted from rice husks—safe for daily use and naturally earth-friendly.",
+  //   image: "/images/Image2.jpeg",
+  //   icon: <NatureIcon />,
+  //   color: COLORS.recycle,
+  //   features: [
+  //     "Food-Safe & Non-Toxic",
+  //     "High Impact Resistance",
+  //     "Rice Husk Bio-Composite",
+  //   ],
+  // },
 
-    const handlePlay = async (video) => {
-      if (!video) return;
-      try {
-        await video.play();
-      } catch {
-        const playOnInteraction = () => {
-          video.play().finally(() => {
-            document.removeEventListener("click", playOnInteraction);
-            document.removeEventListener("touchstart", playOnInteraction);
-          });
-        };
-        document.addEventListener("click", playOnInteraction, { once: true });
-        document.addEventListener("touchstart", playOnInteraction, {
-          once: true,
-        });
-      }
-    };
+  /* ===== Vase #1 ===== */
+  // {
+  //   id: "eco-vase-indoor",
+  //   title: "Eco Vase",
+  //   desc: "Elegant indoor vases crafted from recycled plastic and agricultural waste—designed to elevate spaces while closing the loop on waste.",
+  //   image: "/images/Image3.jpeg",
+  //   icon: <VerifiedIcon />,
+  //   color: COLORS.gold,
+  //   features: [
+  //     "Recycled Plastic & Bio-Fiber Blend",
+  //     "Smooth Matte Finish",
+  //     "Crack & Moisture Resistant",
+  //     "Modern Minimalist Design",
+  //   ],
+  // },
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) handlePlay(entry.target);
-        });
-      },
-      { threshold: 0.5 }
-    );
+  /* ===== Vase #2 ===== */
+  //   {
+  //   id: "eco-vase-outdoor",
+  //   title: "Eco Vase",
+  //   desc: "Weather-ready vases engineered for gardens, balconies, and public spaces—strong, stable, and built to endure harsh outdoor conditions.",
+  //   image: "/images/Image4.jpeg",
+  //   icon: <RecycleIcon />,
+  //   color: COLORS.recycle,
+  //   features: [
+  //     "UV & Rain Resistant",
+  //     "Heavy-Duty Composite Build",
+  //     "Tip-Over Resistant Base",
+  //     "Zero Maintenance Required",
+  //   ],
+  // },
 
-    videos.forEach((video) => {
-      observer.observe(video);
-      handlePlay(video);
-    });
-
-    const handleVisibilityChange = () => {
-      if (!document.hidden) videos.forEach(handlePlay);
-    };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
-
-  // Gallery data
-  const photos = [
     {
-      id: "wiring",
-      title: "Electrical Wiring",
-      desc: "Professional wiring and installations for homes and businesses.",
-      image: "/images/wiring.jpg",
-    },
-    {
-      id: "interior",
-      title: "Interior Designing",
-      desc: "Aesthetic, functional designs with precision lighting.",
-      image: "/images/interior-house.jpg",
-    },
-    {
-      id: "event",
-      title: "Event Lighting",
-      desc: "Dynamic, mood-setting rigs for film, stage, and events.",
-      image: "/images/event-lighting.jpg",
-    },
-  ];
+    id: "pavement-blocks",
+    title: "Pavement Blocks",
+    desc: "High-strength pavement blocks manufactured from recycled plastic—outperforming traditional concrete while cutting carbon emissions.",
+    image: "/images/Image5.jpeg",
+    icon: <VerifiedIcon />,
+    color: COLORS.earth,
+    features: [
+      "Stronger Than Cement",
+      "Precision Interlocking Design",
+      "Fast Installation",
+      "Low Carbon Footprint",
+    ],
+  },
+];
 
-  // Motion presets
-  const cardMotion = {
-    initial: { opacity: 0, y: 24, scale: 0.98 },
-    whileInView: { opacity: 1, y: 0, scale: 1 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 0.6, ease: "easeOut" },
-  };
+
+/* =======================
+   BLURRED IMAGE
+======================= */
+const BlurredImage = ({ src, alt }) => {
+  const [loaded, setLoaded] = useState(false);
 
   return (
     <Box
-      id="gallery"
       sx={{
-        py: { xs: 6, md: 10 },
-        px: 0,
-        background: `linear-gradient(135deg, ${NAVY} 0%, #0f172a 100%)`,
         position: "relative",
+        width: "100%",
+        aspectRatio: "4 / 3",
         overflow: "hidden",
+        backgroundColor: COLORS.surface,
       }}
     >
-      {/* Background Glow */}
-      <Box
-        component={motion.div}
-        animate={{ rotate: [0, 360] }}
-        transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
-        sx={{
-          position: "absolute",
-          top: -320,
-          right: -320,
-          width: 640,
-          height: 640,
-          background: `radial-gradient(circle, ${ORANGE}15 0%, transparent 70%)`,
-          borderRadius: "50%",
-          zIndex: 0,
-        }}
-      />
-
-      <Box sx={{ position: "relative", zIndex: 1, maxWidth: 1600, mx: "auto" }}>
-        {/* Title */}
-        <Typography
-          variant="h2"
-          component={motion.h2}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+      {!loaded && (
+        <Box
           sx={{
-            fontWeight: 900,
-            mb: { xs: 4, md: 6 },
-            textAlign: "center",
-            color: "white",
-            px: { xs: 3, sm: 5, md: 6 },
-            "& span": {
-              color: ORANGE,
-              position: "relative",
-              "&::after": {
-                content: '""',
                 position: "absolute",
-                bottom: 6,
-                left: 0,
-                width: "100%",
-                height: 8,
-                bgcolor: `${ORANGE}33`,
-                zIndex: -1,
-                borderRadius: 2,
-              },
-            },
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: `linear-gradient(135deg, ${rgba(
+              COLORS.recycle,
+              0.15
+            )}, ${rgba(COLORS.gold, 0.1)})`,
           }}
         >
-          Our <span>Work</span>
-        </Typography>
+          <BlurOnIcon sx={{ color: "rgba(255,255,255,0.15)", fontSize: 48 }} />
+        </Box>
+      )}
 
-        {/* ROW 1 — IMAGES */}
-        <Grid container columns={12} spacing={0} sx={{ width: "100%" }}>
-          {photos.map((p, idx) => (
-            <Grid key={p.id} size={{ xs: 12, sm: 4 }}>
-              <Box
-                component={motion.div}
-                {...cardMotion}
-                transition={{ ...cardMotion.transition, delay: idx * 0.08 }}
-                whileHover={
-                  !isMobile
-                    ? {
-                        scale: 1.03,
-                        boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
-                      }
-                    : undefined
-                }
-                sx={{
-                  width: "100%",
-                  height: "100%",
-                  minHeight: { xs: 260, sm: 360, md: 420 },
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                {/* Image */}
                 <Box
                   component="img"
-                  src={p.image}
-                  alt={p.title}
+        src={src}
+        alt={alt}
                   loading="lazy"
+        onLoad={() => setLoaded(true)}
                   sx={{
-                    position: "absolute",
-                    inset: 0,
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    transition: "transform 0.6s ease",
-                    transform: "scale(1.02)",
+          transition: "opacity 0.4s ease, transform 0.6s ease",
+          opacity: loaded ? 1 : 0,
+          transform: loaded ? "scale(1)" : "scale(1.05)",
                     "&:hover": { transform: "scale(1.08)" },
                   }}
                 />
+    </Box>
+  );
+};
 
-                {/* Overlay */}
-                <Box
+/* =======================
+   PRODUCT CARD
+======================= */
+const ProductCard = ({ product, index }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.08 }}
+      whileHover={{ y: -10 }}
+      style={{ height: "100%" }}
+    >
+      <Box
+      sx={{
+      height: "100%",
+      display: "flex",
+      flexDirection: "column",
+      borderRadius: 3,
+      overflow: "hidden",
+      backgroundColor: COLORS.surface,
+      border: `1px solid ${rgba(product.color, 0.25)}`,
+      transition: "all 0.3s ease",
+      "&:hover": {
+        boxShadow: `0 18px 40px ${rgba(product.color, 0.25)}`,
+        },
+      }}
+      >
+        <BlurredImage src={product.image} alt={product.title} />
+
+        <Box sx={{ p: 3, flex: 1 }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" mb={2}>
+            <Box
                   sx={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(to top, rgba(6,16,40,0.9) 0%, rgba(6,16,40,0.2) 50%, rgba(6,16,40,0) 70%)",
-                  }}
-                />
+                width: 40,
+                height: 40,
+                borderRadius: 2,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: rgba(product.color, 0.15),
+              }}
+            >
+              {React.cloneElement(product.icon, {
+                sx: { color: product.color, fontSize: isMobile ? 20 : 22 },
+              })}
+            </Box>
 
-                {/* Text */}
-                <Stack
-                  spacing={1}
-                  sx={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    p: { xs: 2, md: 3 },
-                    color: "white",
-                  }}
-                >
                   <Typography
-                    variant="h6"
-                    sx={{ fontWeight: 800, letterSpacing: 0.5 }}
-                    component={motion.div}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.1 + idx * 0.05 }}
+              sx={{
+                color: COLORS.white,
+                fontWeight: 700,
+                fontSize: "1.05rem",
+              }}
                   >
-                    {p.title}
+              {product.title}
                   </Typography>
+          </Stack>
+
                   <Typography
-                    variant="body2"
-                    sx={{ color: "#e2e8f0" }}
-                    component={motion.div}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 + idx * 0.05 }}
+            sx={{
+              color: COLORS.muted,
+              fontSize: "0.95rem",
+              lineHeight: 1.6,
+              mb: 3,
+            }}
                   >
-                    {p.desc}
+            {product.desc}
                   </Typography>
-                </Stack>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
 
-        {/* Spacer */}
-        <Box sx={{ height: { xs: 32, md: 50 } }} />
-
-        {/* ROW 2 — VIDEOS */}
-        <Grid container columns={12} spacing={0} sx={{ width: "100%" }}>
-          {[{ ref: filmRef, label: "Film", src: "/videos/film.mp4" },
-           { ref: lightingRef, label: "Lighting", src: "/videos/lighting.mp4" }]
-           .map((v, idx) => (
-            <Grid key={idx} size={{ xs: 12, md: 6 }}>
-              <Box
-                component={motion.div}
-                {...cardMotion}
-                transition={{ ...cardMotion.transition, delay: idx * 0.1 }}
+          <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
+            {product.features.map((f, i) => (
+              <Chip
+                key={i}
+                label={f}
+                size="small"
                 sx={{
-                  width: "100%",
-                  position: "relative",
-                  overflow: "hidden",
-                  minHeight: { xs: 260, sm: 360, md: 420 },
-                  p: { xs: 2, md: 0 },
+                  background: rgba(product.color, 0.15),
+                  color: product.color,
+                  fontWeight: 600,
+                  fontSize: "0.7rem",
+                  border: `1px solid ${rgba(product.color, 0.25)}`,
                 }}
-              >
+              />
+            ))}
+          </Stack>
+        </Box>
+      </Box>
+    </motion.div>
+  );
+};
+
+/* =======================
+   MAIN COMPONENT
+======================= */
+export default function OurProducts() {
+  return (
                 <Box
-                  component={motion.div}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
+      component="section"
                   sx={{
-                    aspectRatio: "16/9",
-                    width: "100%",
-                    borderRadius: 2,
-                    overflow: "hidden",
-                    boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+        py: { xs: 8, md: 12 },
+        background: `linear-gradient(180deg, ${COLORS.soil}, ${COLORS.earth})`,
+      }}
+    >
+      <Container maxWidth="xl">
+        {/* HEADER */}
+        <Stack spacing={3} alignItems="center" textAlign="center" mb={8}>
+          <Chip
+            icon={<RecycleIcon />}
+            label="Circular Economy Products"
+            sx={{
+              background: rgba(COLORS.recycle, 0.2),
+              color: COLORS.recycle,
+              fontWeight: 700,
+              border: `1px solid ${rgba(COLORS.recycle, 0.35)}`,
                   }}
-                >
-                  <video
-                    ref={v.ref}
-                    src={v.src}
-                    poster="/images/Logo.jpg"
-                    muted
-                    loop
-                    autoPlay
-                    playsInline
-                    preload="auto"
-                    aria-label={`${v.label} showcase`}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
+          />
+
+          <Typography
+            variant="h2"
+            sx={{
+              fontWeight: 900,
+              color: COLORS.white,
+              fontSize: { xs: "2.2rem", md: "3.2rem" },
+            }}
+          >
+            Transforming Waste into{" "}
+            <Box
+              component="span"
+              sx={{
+                background: `linear-gradient(135deg, ${COLORS.gold}, ${COLORS.recycle})`,
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              Valuable Products
+            </Box>
+          </Typography>
+
+          <Typography
+            sx={{
+              maxWidth: 720,
+              color: COLORS.muted,
+              fontSize: "1.05rem",
+              lineHeight: 1.8,
+            }}
+          >
+            Sustainable construction and industrial products engineered from
+            plastic and agricultural waste — durable, scalable, and impactful.
+          </Typography>
+        </Stack>
+
+        {/* GRID: 3 THEN 2 */}
                   <Box
                     sx={{
-                      position: "absolute",
-                      top: 12,
-                      left: 12,
-                      bgcolor: "rgba(0,0,0,0.45)",
-                      border: "1px solid rgba(255,255,255,0.15)",
-                      borderRadius: 2,
-                      px: 1.2,
-                      py: 0.5,
-                      color: "white",
-                      fontWeight: 800,
-                      fontSize: "0.9rem",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(2, 1fr)",
+              md: "repeat(3, 1fr)",
+            },
+            gap: 3,
+          }}
+        >
+          {PRODUCTS.map((product, index) => (
+            <Box
+              key={product.id}
+              sx={{
+                gridColumn:
+                  index >= 3
+                    ? { md: "span 3 / span 3" }
+                    : "auto",
+                display: "grid",
+                gridTemplateColumns:
+                  index >= 3 ? { md: "repeat(2, 1fr)" } : "none",
+                gap: index === 3 ? 3 : 0,
                     }}
                   >
-                    {v.label}
-                  </Box>
-                </Box>
+              {index < 3 && (
+                <ProductCard product={product} index={index} />
+              )}
+
+              {index === 3 && (
+                <>
+                  <ProductCard product={PRODUCTS[3]} index={3} />
+                  <ProductCard product={PRODUCTS[4]} index={4} />
+                </>
+              )}
               </Box>
-            </Grid>
           ))}
-        </Grid>
       </Box>
+      </Container>
     </Box>
   );
 }

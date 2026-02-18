@@ -1,16 +1,14 @@
 import { CssBaseline, Box } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "./theme";
+import theme from "./theme/theme";
 
 import NavBar from "./views/layout/NavBar";
 import Footer from "./views/layout/Footer";
 import Section from "./views/layout/Section";
 
 import Hero from "./views/sections/Hero";
-import Services from "./views/sections/Services";
 import About from "./views/sections/About";
 import Gallery from "./views/sections/Gallery";
-import Partners from "./views/sections/Partners";
 import Contact from "./views/sections/Contact";
 
 export default function App() {
@@ -37,20 +35,12 @@ export default function App() {
             <Hero />
           </Section>
 
-          <Section id="services">
-            <Services />
-          </Section>
-
           <Section id="about">
             <About />
           </Section>
 
           <Section id="gallery">
             <Gallery />
-          </Section>
-
-          <Section id="partners">
-            <Partners />
           </Section>
 
           <Section id="contact">

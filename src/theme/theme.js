@@ -2,10 +2,13 @@ import { createTheme } from "@mui/material/styles";
 
 export const ORANGE = "#f7a31a";
 export const NAVY = "#1e2642";
+export const FOREST =  "#1B4332";
+export const CLAY = "#8D6E63";
+export const ECOWHITE = "#F8F9FA";
 
 const theme = createTheme({
   typography: {
-    fontFamily: '"Ubuntu", sans-serif',
+    fontFamily: '"Jost", sans-serif',
     // Customize specific variants
     h1: {
       fontWeight: 900,
@@ -25,7 +28,7 @@ const theme = createTheme({
   },
   palette: {
     mode: "dark",
-    primary: { main: ORANGE },
+    primary: { main: ECOWHITE },
     background: {
       default: "transparent",
       paper: "rgba(255,255,255,0.06)",

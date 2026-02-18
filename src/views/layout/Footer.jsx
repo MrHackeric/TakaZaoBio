@@ -9,294 +9,228 @@ import {
   Divider,
   Button,
   Link as MuiLink,
-  IconButton,
+  Container,
 } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import BoltIcon from "@mui/icons-material/Bolt";
+import RecycleIcon from "@mui/icons-material/Recycling";
+import NatureIcon from "@mui/icons-material/Nature";
 import EmailIcon from "@mui/icons-material/Email";
 import LocalPhoneIcon from "@mui/icons-material/LocalPhone";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import TwitterIcon from "@mui/icons-material/Twitter";
+import BusinessIcon from "@mui/icons-material/Business";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { motion } from "framer-motion";
 import { BRAND, NAV_LINKS } from "../../models/siteModel";
-import { ORANGE } from "../../theme";
 
-const Row = ({ icon, text, href }) => {
-  const content = (
-    <Stack direction="row" spacing={1.5} alignItems="center">
-      {icon}
-      <Typography sx={{ color: "#cbd5e1" }}>{text}</Typography>
-    </Stack>
-  );
-  return href ? (
-    <MuiLink href={href} underline="none" target="_blank" rel="noopener noreferrer">
-      {content}
-    </MuiLink>
-  ) : (
-    content
-  );
+const COLORS = {
+  bg: "#1F1F1F",
+  surface: "#262626",
+  border: "#2E7D32",
+  primary: "#2E7D32",
+  accent: "#FF9800",
+  text: "#FAFAFA",
+  muted: "#BDBDBD",
 };
 
-const FooterLink = ({ href, label }) => (
-  <Button
-    href={href}
-    sx={{
-      justifyContent: "flex-start",
-      color: "#cbd5e1",
-      fontWeight: 700,
-      px: 0,
-      minWidth: 0,
-      textTransform: "none",
-      "&:hover": { color: ORANGE, background: "transparent" },
-    }}
-    endIcon={<ArrowForwardIcon sx={{ fontSize: 18 }} />}
-  >
-    {label}
-  </Button>
-);
-
 export default function Footer() {
-  const logoSrc = "/images/Logo.jpg";
-  const tiktokIcon = "/images/tiktok.png"; // ✅ TikTok icon from public/images
+  const logoSrc = "/images/TakaZaoBio.png";
 
   return (
     <Box
       component="footer"
       sx={{
-        width: "100vw",
-        py: { xs: 6, md: 10 },
-        bgcolor: "#061028",
-        overflowX: "hidden",
+        backgroundColor: COLORS.bg,
+        py: { xs: 6, md: 8 },
+        borderTop: `1px solid ${COLORS.border}`,
       }}
     >
-      <Box sx={{ width: "100%", px: { xs: 3, sm: 6, md: 12 } }}>
-        <Paper elevation={0} sx={{ p: { xs: 3, sm: 4 }, bgcolor: "transparent" }}>
-          <Grid container spacing={3} justifyContent="center" alignItems="stretch">
-            {/* Logo & Description */}
-            <Grid
+      <Container maxWidth="xl">
+        <Paper
+          elevation={0}
               sx={{
-                width: { xs: "100%", md: "33.33%" },
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", md: "row" },
-                  alignItems: "center",
-                  gap: 2,
-                  justifyContent: { xs: "center", md: "flex-start" },
-                  textAlign: { xs: "center", md: "left" },
-                }}
-              >
-                <motion.img
+            p: { xs: 3, md: 4 },
+            backgroundColor: COLORS.surface,
+            borderRadius: 3,
+            border: `1px solid ${COLORS.border}`,
+          }}
+        >
+          <Grid container spacing={4}>
+            {/* Brand */}
+            <Grid item xs={12} md={4}>
+              <Stack spacing={2} alignItems={{ xs: "center", md: "flex-start" }}>
+                <Box
+                  component={motion.img}
+                  whileHover={{ scale: 1.05 }}
                   src={logoSrc}
-                  alt={`${BRAND.name} logo`}
-                  style={{ width: 56, height: 56, borderRadius: 12, objectFit: "cover" }}
-                  animate={{ rotate: [0, 4, -4, 0], scale: [1, 1.06, 1.02, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, repeatType: "loop" }}
+                  alt={BRAND.name}
+                  sx={{ width: 64, height: 64 }}
                 />
-
-                <Box>
-                  <Typography
-                    variant="h6"
-                    sx={{ color: ORANGE, fontWeight: 900, lineHeight: 1 }}
-                  >
+                <Typography fontWeight={800} color={COLORS.text}>
                     {BRAND.name}
                   </Typography>
-                  <Typography variant="caption" sx={{ color: "#cbd5e1" }}>
-                    “Lighting up ideas with precision.”
+                <Typography color={COLORS.muted} fontSize="0.9rem">
+                  Turning waste into valuable yield through circular innovation.
                   </Typography>
-                </Box>
-              </Box>
 
-              <Typography sx={{ color: "#cbd5e1", mt: 2 }}>
-                Electrical Consultation • Film & Event Lighting • Renovation • Supply of Electrical
-                Materials
-              </Typography>
+                <Stack direction="row" spacing={1} flexWrap="wrap">
+                  {["Plastic Recycling", "Farm Waste", "Community Jobs"].map(
+                    (item) => (
+                      <Chip
+                        key={item}
+                        label={item}
+                        size="small"
+                        icon={<NatureIcon />}
+                        sx={{
+                          bgcolor: "transparent",
+                          border: `1px solid ${COLORS.primary}`,
+                          color: COLORS.primary,
+                          "& .MuiChip-icon": { color: COLORS.primary },
+                        }}
+                      />
+                    )
+                  )}
+                </Stack>
+              </Stack>
             </Grid>
 
-            {/* Quick Links */}
-            <Grid
-              sx={{
-                width: { xs: "100%", md: "33.33%" },
-                textAlign: { xs: "center", md: "left" },
-              }}
-            >
-              <Typography sx={{ color: "white", fontWeight: 800, mb: 1 }}>
-                Quick Links
+            {/* Links */}
+            <Grid item xs={12} md={4}>
+              <Typography
+                fontWeight={700}
+                color={COLORS.text}
+                mb={2}
+                display="flex"
+                alignItems="center"
+                gap={1}
+              >
+                <RecycleIcon color="success" /> Quick Links
               </Typography>
-              <Stack sx={{ alignItems: { xs: "center", md: "flex-start" } }}>
+
+              <Stack spacing={1}>
                 {NAV_LINKS.map((n) => (
-                  <FooterLink key={n.id} href={`#${n.id}`} label={n.label} />
+                  <Button
+                    key={n.id}
+                    href={`#${n.id}`}
+                    endIcon={<ArrowForwardIcon />}
+                    sx={{
+                      color: COLORS.muted,
+                      justifyContent: "flex-start",
+                      px: 0,
+                      "&:hover": {
+                        color: COLORS.accent,
+                        transform: "translateX(4px)",
+                      },
+                    }}
+                  >
+                    {n.label}
+                  </Button>
                 ))}
               </Stack>
             </Grid>
 
-            {/* Contact Info & Socials */}
-            <Grid
-              sx={{
-                width: { xs: "100%", md: "33.33%" },
-                textAlign: { xs: "center", md: "left" },
-              }}
-            >
-              <Typography sx={{ color: "white", fontWeight: 800, mb: 1 }}>
-                Get in Touch
+            {/* Contact */}
+            <Grid item xs={12} md={4}>
+              <Typography
+                fontWeight={700}
+                color={COLORS.text}
+                mb={2}
+                display="flex"
+                alignItems="center"
+                gap={1}
+              >
+                <BusinessIcon sx={{ color: COLORS.accent }} /> Contact
               </Typography>
-              <Stack spacing={1} sx={{ alignItems: { xs: "center", md: "flex-start" } }}>
-                <Row
-                  icon={<EmailIcon sx={{ color: ORANGE }} />}
-                  text={BRAND.email}
+
+              <Stack spacing={2}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <EmailIcon sx={{ color: COLORS.primary }} />
+                  <MuiLink
                   href={`mailto:${BRAND.email}`}
-                />
-                <Row
-                  icon={<LocalPhoneIcon sx={{ color: ORANGE }} />}
-                  text={BRAND.phone}
-                  href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                />
-                <Row
-                  icon={<LocationOnIcon sx={{ color: ORANGE }} />}
-                  text={BRAND.location}
-                />
+                    sx={{ color: COLORS.text }}
+                  >
+                    {BRAND.email}
+                  </MuiLink>
               </Stack>
 
-              {/* Social Icons */}
-              <Stack
-                direction="row"
-                spacing={1.5}
-                sx={{ mt: 2, justifyContent: { xs: "center", md: "flex-start" } }}
-              >
-                <IconButton
-                  component="a"
-                  href={BRAND.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ color: "#cbd5e1", "&:hover": { color: "#1877f2" } }}
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <LocalPhoneIcon sx={{ color: COLORS.accent }} />
+                  <MuiLink
+                    href={`tel:${BRAND.phone}`}
+                    sx={{ color: COLORS.text }}
                 >
-                  <FacebookIcon />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href={BRAND.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ color: "#cbd5e1", "&:hover": { color: "#e4405f" } }}
-                >
-                  <InstagramIcon />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href={BRAND.social.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    p: 0.5,
-                    "&:hover img": { filter: "drop-shadow(0 0 4px #000)" },
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={tiktokIcon}
-                    alt="TikTok"
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      objectFit: "contain",
-                      filter: "grayscale(100%) brightness(0.9)",
-                      transition: "all 0.3s ease",
-                      "&:hover": { filter: "grayscale(0%) brightness(1)" },
-                    }}
-                  />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href={BRAND.social.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ color: "#cbd5e1", "&:hover": { color: "#1da1f2" } }}
-                >
-                  <TwitterIcon />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href={BRAND.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ color: "#cbd5e1", "&:hover": { color: "#0a66c2" } }}
-                >
-                  <LinkedInIcon />
-                </IconButton>
+                    {BRAND.phone}
+                  </MuiLink>
+                </Stack>
+
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <LocationOnIcon sx={{ color: COLORS.primary }} />
+                  <Typography color={COLORS.text}>
+                    {BRAND.location || "Nakuru, Kenya"}
+                  </Typography>
+                </Stack>
               </Stack>
             </Grid>
 
-            {/* Bottom Section */}
-            <Grid sx={{ width: "100%" }}>
-              <Divider sx={{ my: 3, borderColor: "rgba(255,255,255,0.06)" }} />
+            {/* Bottom */}
+            <Grid item xs={12}>
+              <Divider sx={{ borderColor: COLORS.border, my: 3 }} />
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", sm: "row" },
-                  gap: 2,
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                justifyContent="space-between"
+                alignItems="center"
+                spacing={2}
               >
-                <Typography
-                  variant="body2"
-                  sx={{ color: "#94a3b8", textAlign: { xs: "center", sm: "left" } }}
-                >
-                  © {new Date().getFullYear()} Wisetric Merchants. All rights reserved.
+                <Typography color={COLORS.muted} fontSize="0.85rem">
+                  © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
                 </Typography>
 
-                <Stack
-                  direction="row"
-                  spacing={1}
-                  sx={{ justifyContent: { xs: "center", sm: "flex-end" } }}
-                >
+                <Stack direction="row" spacing={1.5}>
                   <Chip
-                    label="Safety First"
                     icon={<CheckCircleIcon />}
+                    label="100% Recycled"
                     sx={{
-                      bgcolor: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.06)",
-                      color: "white",
-                      "& .MuiChip-icon": { color: ORANGE },
+                      bgcolor: "transparent",
+                      border: `1px solid ${COLORS.primary}`,
+                      color: COLORS.primary,
                     }}
                   />
                   <Chip
-                    label="On-time Delivery"
-                    icon={<BoltIcon />}
+                    icon={<RecycleIcon />}
+                    label="Community Impact"
                     sx={{
-                      bgcolor: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.06)",
-                      color: "white",
-                      "& .MuiChip-icon": { color: ORANGE },
+                      bgcolor: "transparent",
+                      border: `1px solid ${COLORS.accent}`,
+                      color: COLORS.accent,
                     }}
                   />
                 </Stack>
-              </Box>
+              </Stack>
 
-              <Box sx={{ mt: 2, display: "flex", justifyContent: "center" }}>
-                <Typography variant="caption" sx={{ color: "#94a3b8" }}>
-                  Designed by{" "}
+              {/* Designer Credit */}
+              <Box mt={3} textAlign="center">
                   <MuiLink
                     href="https://github.com/MrHackeric"
                     target="_blank"
                     rel="noopener noreferrer"
-                    sx={{ color: ORANGE, fontWeight: 700 }}
-                  >
-                    MrHackeric
+                  sx={{
+                    color: COLORS.muted,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 1,
+                    fontSize: "0.8rem",
+                    "&:hover": { color: COLORS.accent },
+                  }}
+                >
+                  <GitHubIcon fontSize="small" />
+                  Designed by <strong>MrHackeric</strong>
                   </MuiLink>
-                </Typography>
               </Box>
             </Grid>
           </Grid>
         </Paper>
-      </Box>
+      </Container>
     </Box>
   );
 }
