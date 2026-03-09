@@ -11,7 +11,7 @@ import { motion } from "framer-motion";
 import RecyclingIcon from "@mui/icons-material/Recycling";
 import PublicIcon from "@mui/icons-material/Public";
 import VerifiedIcon from "@mui/icons-material/Verified";
-import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
 /* =======================
    COLOR SYSTEM
@@ -27,199 +27,202 @@ const COLORS = {
 };
 
 /* =======================
-   DATA
+   DATA WITH IMAGES
 ======================= */
 const STORY = [
   {
-    title: "Our Purpose",
+    title: "Purpose",
     text:
-      "To build a circular economy where waste transforms into valuable raw materials, creating sustainable value chains that benefit both planet and people.",
-    icon: <RecyclingIcon sx={{ fontSize: { xs: 32, md: 40 } }} />,
+      "We exist to move the world closer to the cleanest environment possible — every day, every decision, every step.",
+    icon: <RecyclingIcon sx={{ fontSize: 36 }} />,
     color: COLORS.primary,
+    image: "/images/purpose.jpeg",
   },
   {
-    title: "Global Vision",
+    title: "Vision",
     text:
-      "A future where sustainable choices are intuitive, accessible, and standard practice for individuals and businesses worldwide.",
-    icon: <PublicIcon sx={{ fontSize: { xs: 32, md: 40 } }} />,
+      "We envision a world where all people are empowered to make sustainable decisions by enabling informed and responsible choices at every level of society.",
+    icon: <PublicIcon sx={{ fontSize: 36 }} />,
     color: "#4FC3F7",
+    image: "/images/vision.jpeg",
   },
   {
-    title: "Our Commitment",
+    title: "Goal",
     text:
-      "Zero plastic leakage into our environment through innovative collection, processing, and redistribution systems.",
-    icon: <VerifiedIcon sx={{ fontSize: { xs: 32, md: 40 } }} />,
+      "Not a single piece of plastic ever touches the ground. This is how we measure our impact and hold ourselves accountable to our vision.",
+    icon: <VerifiedIcon sx={{ fontSize: 36 }} />,
     color: COLORS.accent,
+    image: "/images/goal.jpeg",
   },
   {
-    title: "Community Impact",
+    title: "The Heart of the Project",
     text:
-      "Transforming informal waste work into dignified, secure livelihoods with fair wages and social protection.",
-    icon: <PeopleAltIcon sx={{ fontSize: { xs: 32, md: 40 } }} />,
+      "Inspired by the resilience of street families and informal waste pickers in Nakuru, we move them into structured roles that strengthen livelihoods and our economy.",
+    icon: <FavoriteIcon sx={{ fontSize: 36 }} />,
     color: "#A1887F",
+    image: "/images/heart.jpeg",
   },
 ];
 
 /* =======================
-   CARD
+   CARD WITH IMAGE
 ======================= */
-function StoryCard({ title, text, icon, color, delay = 0 }) {
+function StoryCard({ title, text, icon, color, image, delay = 0 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.6, delay: delay * 0.1 }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -8 }}
+      transition={{ duration: 0.6, delay: delay * 0.15 }}
       viewport={{ once: true }}
       style={{ height: "100%" }}
     >
       <Paper
         elevation={0}
-          sx={{
-          height: "100%",
-          p: { xs: 3, md: 4 },
+        sx={{
+          height: 420,
           borderRadius: 4,
-          backgroundColor: COLORS.surface,
-          border: `1px solid ${COLORS.border}`,
-          position: "relative",
           overflow: "hidden",
-          transition: "all 0.3s ease",
-
-          "&:hover": {
-            borderColor: color,
-            boxShadow: `0 12px 28px -10px ${color}55`,
-          },
-
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 4,
-            background: `linear-gradient(90deg, ${color}, transparent)`,
-          },
+          position: "relative",
+          border: `1px solid ${COLORS.border}`,
         }}
       >
-        <Stack spacing={3} height="100%">
-                  <Box
-                    sx={{
-              width: 60,
-              height: 60,
-                      borderRadius: 3,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-              backgroundColor: `${color}22`,
-              color,
-                    }}
-                  >
-            {icon}
-                  </Box>
+        {/* Background Image */}
+        <motion.img
+          src={image}
+          alt={title}
+          initial={{ scale: 1.1 }}
+          whileHover={{ scale: 1.2 }}
+          transition={{ duration: 0.8 }}
+          style={{
+            position: "absolute",
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
 
-                    <Typography
-                      variant="h5"
-            fontWeight={700}
+        {/* Dark Overlay */}
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.3))",
+          }}
+        />
+
+        {/* Content */}
+        <Stack
+          spacing={2}
+          sx={{
+            position: "relative",
+            p: 4,
+            height: "100%",
+            justifyContent: "flex-end",
+          }}
+        >
+          <Box
             sx={{
-              color: COLORS.text,
-              letterSpacing: "-0.02em",
-              fontSize: { xs: "1.25rem", md: "1.5rem" },
+              width: 55,
+              height: 55,
+              borderRadius: 2,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: `${color}33`,
+              color,
             }}
-                    >
-            {title}
-                    </Typography>
+          >
+            {icon}
+          </Box>
 
           <Typography
-            variant="body1"
+            variant="h5"
+            fontWeight={700}
+            sx={{ color: COLORS.text }}
+          >
+            {title}
+          </Typography>
+
+          <Typography
+            variant="body2"
             sx={{
-              color: COLORS.muted,
-              lineHeight: 1.7,
-              fontSize: { xs: "0.95rem", md: "1rem" },
+              color: "#E0E0E0",
+              lineHeight: 1.6,
             }}
           >
             {text}
-                    </Typography>
-            </Stack>
+          </Typography>
+        </Stack>
       </Paper>
     </motion.div>
   );
 }
 
 /* =======================
-   SECTION
+   MAIN SECTION
 ======================= */
 export default function PurposeVisionSection() {
   return (
-              <Box
+    <Box
       component="section"
       py={{ xs: 8, md: 12 }}
-                sx={{
+      sx={{
         backgroundColor: COLORS.bg,
-                  position: "relative",
       }}
     >
       <Container maxWidth="lg">
+
         {/* Header */}
         <Box textAlign="center" mb={{ xs: 6, md: 8 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-              >
-            <Typography
-              variant="overline"
-                  sx={{
-                color: COLORS.primary,
-                letterSpacing: "0.12em",
-                fontWeight: 600,
-              }}
-            >
-              OUR MISSION
-            </Typography>
+          <Typography
+            variant="overline"
+            sx={{
+              color: COLORS.primary,
+              letterSpacing: "0.12em",
+              fontWeight: 600,
+            }}
+          >
+            OUR FOUNDATION
+          </Typography>
 
-            <Typography
-              variant="h2"
-              fontWeight={800}
-                  sx={{
-                color: COLORS.text,
-                letterSpacing: "-0.02em",
-                fontSize: { xs: "2rem", md: "3rem" },
-                mt: 1,
-                mb: 2,
-                  }}
-                >
-              Building a Circular Future
-            </Typography>
+          <Typography
+            variant="h2"
+            fontWeight={800}
+            sx={{
+              color: COLORS.text,
+              fontSize: { xs: "2rem", md: "3rem" },
+              mt: 1,
+              mb: 2,
+            }}
+          >
+            Purpose, Vision & Impact
+          </Typography>
 
-                  <Typography
-                    variant="h6"
-                sx={{
-                color: COLORS.muted,
-                maxWidth: 720,
-                mx: "auto",
-                lineHeight: 1.7,
-                fontWeight: 400,
-              }}
-                >
-              We reimagine waste management through innovation, collaboration,
-              and sustainable systems that create lasting environmental and
-              social impact.
-                      </Typography>
-          </motion.div>
-              </Box>
+          <Typography
+            variant="h6"
+            sx={{
+              color: COLORS.muted,
+              maxWidth: 720,
+              mx: "auto",
+              lineHeight: 1.7,
+            }}
+          >
+            Our mission is rooted in environmental responsibility,
+            community empowerment, and sustainable innovation.
+          </Typography>
+        </Box>
 
-        {/* 2x2 Grid */}
+        {/* GRID */}
         <Box
           sx={{
             display: "grid",
             gridTemplateColumns: {
               xs: "1fr",
-              sm: "repeat(2, 1fr)",
+              sm: "repeat(2,1fr)",
             },
-            gap: { xs: 3, md: 5 },
-            maxWidth: 1200,
-            mx: "auto",
+            gap: { xs: 4, md: 6 },
           }}
         >
           {STORY.map((item, index) => (
@@ -227,35 +230,6 @@ export default function PurposeVisionSection() {
           ))}
         </Box>
 
-        {/* Footer Note */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <Box
-            sx={{
-              mt: { xs: 6, md: 10 },
-              pt: { xs: 4, md: 6 },
-              borderTop: `1px solid ${COLORS.border}`,
-              textAlign: "center",
-            }}
-          >
-            <Typography
-              variant="body2"
-            sx={{
-                color: COLORS.muted,
-                maxWidth: 600,
-                mx: "auto",
-                fontStyle: "italic",
-              }}
-            >
-              Over 15,000 tons of plastic diverted from landfills while creating
-              dignified livelihoods across multiple communities.
-            </Typography>
-      </Box>
-        </motion.div>
       </Container>
     </Box>
   );
